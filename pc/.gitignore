@@ -1,0 +1,22 @@
+# 依賴與建置產物
+node_modules/
+dist/
+out/
+*.log
+
+# 機密檔案（絕對不要上傳到 GitHub）
+.env
+.env.*
+*keystore*
+*password*
+*secret*
+*token*
+*credential*
+*.pem
+*.key
+id_rsa*
+local.properties
+
+# 系統檔案
+.DS_Store
+Thumbs.db

@@ -1,0 +1,46 @@
+{
+  "name": "sana-solver-pc",
+  "version": "1.0.0-beta.1",
+  "description": "紗奈解題助手 SanaSolver PC 版：1A2B 解題器，支援手動輸入、貼上文字/圖片與螢幕截圖離線 OCR",
+  "main": "src/main/main.js",
+  "author": "庫咪",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"tests/*.test.js\"",
+    "self-test": "node scripts/self-test.js",
+    "ocr-smoke": "node scripts/ocr-smoke.js",
+    "pack:dir": "electron-builder --dir",
+    "dist:win": "electron-builder --win portable",
+    "assets:decode": "node scripts/decode-assets.js",
+    "prestart": "node scripts/decode-assets.js"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "uk.ciyun.sanasolver.pc",
+    "productName": "SanaSolver",
+    "buildVersion": "1.0.0",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/**"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "src/assets/icon.png",
+      "artifactName": "SanaSolver-PC-${version}-portable.exe"
+    },
+    "linux": {
+      "target": "dir",
+      "icon": "src/assets/icon.png"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">紗奈解題助手</string>
+    <string name="accessibility_description">只在你按懸浮窗「識別」時截圖做離線 OCR 解題，不讀取畫面內容、不收集或上傳資料。啟用後截圖不用每次授權。</string>
+</resources>

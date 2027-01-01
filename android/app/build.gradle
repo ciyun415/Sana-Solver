@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystoreFile = rootProject.file('sana-solver.keystore')
+def passwordFile = rootProject.file('keystore-password.txt')
+def keystorePassword = passwordFile.exists() ? passwordFile.readLines()[0].trim() : ''
+
+android {
+    namespace 'uk.ciyun.sanasolver'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'uk.ciyun.sanasolver'
+        minSdk 26
+        targetSdk 36
+        versionCode 8
+        versionName '1.0.7'
+    }
+
+    signingConfigs {
+        release {
+            storeFile keystoreFile
+            storePassword keystorePassword
+            keyAlias 'sanasolver'
+            keyPassword keystorePassword
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // ML Kit 文字辨識（bundled 離線模型，不需網路下載模組）
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+}

@@ -1,0 +1,9 @@
+build/
+.gradle-home/
+deps/
+backup-*/
+*.apk
+*.idsig
+*.keystore
+keystore-password.txt
+local.properties
