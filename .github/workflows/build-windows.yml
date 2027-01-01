@@ -1,0 +1,80 @@
+name: Build Windows
+
+# push / PR / 手動觸發都會建置；推 v* tag 時另外建立 GitHub Release 附上 exe
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # 建立 Release 需要
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: pc
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Decode image assets (base64 -> png)
+        run: node scripts/decode-assets.js
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pc/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests（核心 solver / parser）
+        run: npm test
+
+      - name: Self-test（Node 版：核心邏輯 + OCR 引擎初始化）
+        run: npm run self-test
+
+      - name: Build Windows portable exe
+        run: npm run dist:win
+
+      # 冒煙測試：直接執行打包後的 exe 本體（win-unpacked 內的 SanaSolver.exe，
+      # portable 殼的 exit code 不可靠，所以測未封裝的本體，程式碼與 portable 內相同）
+      # --self-test 不開 UI，跑核心邏輯 + OCR 初始化/辨識，失敗 exit code 非 0
+      - name: Smoke test packaged exe (--self-test)
+        shell: pwsh
+        run: |
+          $exe = "dist\win-unpacked\SanaSolver.exe"
+          if (-not (Test-Path $exe)) { throw "找不到打包產物 $exe" }
+          $proc = Start-Process -FilePath $exe -ArgumentList "--self-test" -Wait -PassThru
+          Write-Host "self-test exit code: $($proc.ExitCode)"
+          if ($proc.ExitCode -ne 0) { throw "打包後 exe 自我測試失敗" }
+
+      - name: Upload portable exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SanaSolver-PC-portable
+          path: pc/dist/SanaSolver-PC-*-portable.exe
+          if-no-files-found: error
+
+      - name: Create GitHub Release（僅 v* tag）
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: pc/dist/SanaSolver-PC-*-portable.exe
+          generate_release_notes: true
+          body: |
+            紗奈解題助手 SanaSolver PC 版（beta）
+
+            - 下載 `SanaSolver-PC-*-portable.exe` 直接執行，免安裝。
+            - exe 未經程式碼簽名，Windows SmartScreen 可能跳出警告：
+              點「其他資訊」→「仍要執行」即可。
+            - beta 版尚未在實體 PC 上完整實測，OCR 可能漏看，
+              請在待確認區核對後再套用；問題歡迎開 issue 回報（附 OCR 除錯區文字）。
+            - 完全離線、不收集資料，OCR 在本機執行。
