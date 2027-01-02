@@ -69,6 +69,7 @@ jobs:
         with:
           files: pc/dist/SanaSolver-PC-*-portable.exe
           generate_release_notes: true
+          append_body: true
           body: |
             紗奈解題助手 SanaSolver PC 版（beta）
 
