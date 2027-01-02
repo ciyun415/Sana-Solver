@@ -4,7 +4,7 @@
 輸入歷史紀錄（猜測 + A/B），用候選淘汰 + 熵最大化算出候選數量與建議下一猜。
 支援螢幕截圖離線 OCR、貼上圖片（Ctrl+V）、拖放圖片、貼上文字匯入，
 緊湊視窗可永遠置頂，浮在 Discord / 遊戲旁邊用。
-核心邏輯與 Android 版（SanaSolver 1.0.7）一致。
+破譯核心邏輯與 Android 版一致；珍寶試算與檢查更新目前只有 Android 版（1.1.1）。
 
 > **beta 說明（1.0.0-beta.1）**：本版尚未在實體 Windows PC 上實測。
 > 已用單元測試、本機 OCR 管線測試，以及 GitHub Actions Windows runner
