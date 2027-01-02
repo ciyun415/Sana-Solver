@@ -116,6 +116,7 @@ def download(group, artifact, version):
 
 if __name__ == "__main__":
     resolve("com.google.mlkit", "text-recognition", "16.0.1")
+    resolve("com.google.mlkit", "text-recognition-chinese", "16.0.1")  # 珍寶彙總句中文 OCR
     # 註解類傳遞依賴（POM 常標 provided/optional 被跳過，但 dex 引用完整性需要）
     resolve("com.google.errorprone", "error_prone_annotations", "2.36.0")
     resolve("org.checkerframework", "checker-qual", "3.33.0")

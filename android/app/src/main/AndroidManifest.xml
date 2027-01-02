@@ -13,7 +13,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- ML Kit 遙測元件宣告需要（不含 INTERNET，OCR 完全離線） -->
+    <!-- 檢查更新用：僅使用者在主畫面點「檢查更新」時連 GitHub 查最新版本，
+         不自動/背景檢查；OCR 與其餘功能完全離線 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- ML Kit 遙測元件宣告需要（OCR 完全離線） -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
@@ -117,7 +120,7 @@
         <service
             android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
             android:exported="false">
-            <!-- transport-backend-cct 的 backend 註冊（手工合併；無 INTERNET 權限，遙測不上傳） -->
+            <!-- transport-backend-cct 的 backend 註冊（手工合併；App 不主動上傳遙測） -->
             <meta-data
                 android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
                 android:value="cct" />

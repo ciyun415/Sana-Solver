@@ -11,7 +11,7 @@ JDK_DIR="${JDK_DIR:-$HOME/workspace/trio-android/tools/jdk}"
 SDK_DIR="${SDK_DIR:-$HOME/workspace/trio-android/tools/android-sdk}"
 BT="$SDK_DIR/build-tools/36.1.0"
 ANDROID_JAR="$SDK_DIR/platforms/android-36/android.jar"
-OUT_APK="${OUT_APK:-$HOME/workspace/your_files/SanaSolver-1.0.7.apk}"
+OUT_APK="${OUT_APK:-$HOME/workspace/your_files/SanaSolver-1.1.1.apk}"
 KEYSTORE="$PROJECT_DIR/sana-solver.keystore"
 PASSWORD_FILE="$PROJECT_DIR/keystore-password.txt"
 KEY_ALIAS="sanasolver"
@@ -85,8 +85,8 @@ EXTRA_PACKAGES="$(cat build/extra-packages.txt)"
     --extra-packages "$EXTRA_PACKAGES" \
     --min-sdk-version 26 \
     --target-sdk-version 36 \
-    --version-code 8 \
-    --version-name 1.0.7 \
+    --version-code 11 \
+    --version-name 1.1.1 \
     $RES_ZIPS
 
 echo "[4/7] javac"

@@ -14,8 +14,8 @@ android {
         applicationId 'uk.ciyun.sanasolver'
         minSdk 26
         targetSdk 36
-        versionCode 8
-        versionName '1.0.7'
+        versionCode 11
+        versionName '1.1.1'
     }
 
     signingConfigs {
@@ -43,4 +43,5 @@ android {
 dependencies {
     // ML Kit 文字辨識（bundled 離線模型，不需網路下載模組）
     implementation 'com.google.mlkit:text-recognition:16.0.1'
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
 }
